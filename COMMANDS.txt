@@ -1,0 +1,44 @@
+========================================
+QUICK REFERENCE: Copy-Paste Commands
+========================================
+
+TERMINAL 1 - BACKEND:
+----------------------
+cd d:\task
+docker-compose up --build
+
+TERMINAL 2 - DATABASE INIT:
+----------------------------
+cd d:\task
+docker-compose exec api python init_db.py
+
+TERMINAL 3 - FRONTEND:
+-----------------------
+cd d:\task\frontend
+echo NEXT_PUBLIC_API_BASE=http://localhost:8000 > .env.local
+npm install
+npm run dev
+
+VERIFY BACKEND:
+---------------
+Open browser: http://localhost:8000/docs
+
+VERIFY FRONTEND:
+----------------
+Open browser: http://localhost:3000
+
+LOGIN CREDENTIALS:
+------------------
+Email: agent@example.com
+Password: password
+
+STOP BACKEND:
+-------------
+Ctrl + C (in Terminal 1)
+docker-compose down
+
+STOP FRONTEND:
+--------------
+Ctrl + C (in Terminal 3)
+
+========================================
